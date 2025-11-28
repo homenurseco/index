@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HomeNurse CO – Enfermería a Domicilio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+     <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+      <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        :root {
+            --azul: #2D6CDF;
+            --azul-claro: #6FA8FF;
+            --menta: #A8E6CF;
+            --gris: #E5E5E5;
+            --blanco: #FFFFFF;
+        }
+
+        /* NAV */
+        nav {
+            width: 100%;
+            background: var(--azul);
+            padding: 15px 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            gap: 40px;
+        }
+        nav .logo {
+            font-size: 26px;
+            font-weight: 700;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            margin-right: 40px; /* mueve el menú un poco a la izquierda */
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 70px;
+            background: url('https://images.pexels.com/photos/6129231/pexels-photo-6129231.jpeg') center/cover no-repeat;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45,108,223,0.55);
+        }
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: 50px;
+            margin: 0;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+        .btn-principal {
+            margin-top: 20px;
+            padding: 14px 30px;
+            font-size: 18px;
+            background: var(--menta);
+            color: #003;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 70px 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 34px;
+            color: var(--azul);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* QUIENES SOMOS */
+        .somos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .somos img {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 18px;
+            filter: brightness(1.08) saturate(1.15) hue-rotate(-12deg);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        .somos p {
+            flex: 1;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* SERVICIOS */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--gris);
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+        }
+        .card img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: var(--azul);
+        }
+        .card p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* CONTACTO */
+        .contacto {
+            text-align: center;
+        }
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 14px 26px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+            /* Tarjetas modernizadas */
+    .card {
+        background: white;
+        padding: 35px 25px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        border: 1px solid #eef2f7;
+        transition: all 0.25s ease;
+    }
+
+    /* Efecto hover elegante */
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        background: #f9fbff;
+    }
+
+    /* Iconos más modernos y centrados */
+    .card i {
+        font-size: 58px;
+        margin-bottom: 18px;
+        color: var(--azul);
+        filter: drop-shadow(0px 3px 4px rgba(0,0,0,0.15));
+        transition: transform 0.25s ease;
+    }
+
+    .card:hover i {
+        transform: scale(1.14);
+    }
+
+    /* Títulos estilizados */
+    .card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--azul);
+        margin-bottom: 12px;
+    }
+
+    /* Texto del contenido */
+    .card p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #444;
+    }
+
+    /* Grid mejorado */
+    .servicios-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 32px;
+        margin-top: 45px;
+    }
+    /* SERVICIOS */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--gris);
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+        }
+        .card i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            color: var(--azul);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: var(--azul);
+        }
+        .card p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+
+        /* FOOTER */
+        footer {
+            background: var(--azul);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        .contact-bar {
+        width: 100%;
+        background: var(--azul);
+        color: white;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        font-family: Arial, sans-serif;
+        flex-wrap: wrap;
+    }
+
+    .contact-item a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .contact-item a:hover {
+        text-decoration: underline;
+    }
+
+    .contact-button {
+        background: #ffffff;
+        color: #2561ab;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .contact-button:hover {
+        background: #e3e3e3;
+    }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav ul { display:none; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            section { padding: 50px 20px; }
+        }
+        @media (max-width: 600px) {
+            .somos { flex-direction: column; text-align:center; }
+            nav { padding: 12px 20px; }
+            .hero { height: 60vh; }
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 16px; }
+            .card { padding:20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">HomeNurse CO</div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#somos">Quiénes Somos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Enfermería profesional a tu hogar</h1>
+            <p>Cuidado humanizado, seguro y especializado para todas las edades.</p>
+            <a href="#contacto" class="btn-principal">Agenda tu servicio</a>
+                    
+
+        </div>
+    </section>
+
+    <section id="somos">
+        <h2>Quiénes Somos</h2>
+        <div class="somos">
+            <img class="img-uniform" src="https://images.pexels.com/photos/6129685/pexels-photo-6129685.jpeg" alt="enfermera cuidando paciente" />
+            <p>
+                HomeNurse CO es un servicio profesional de enfermería a domicilio en Colombia, enfocado en brindar atención humanizada, segura y oportuna. Nuestro equipo de enfermeros capacitados ofrece cuidados personalizados para pacientes de todas las edades, garantizando bienestar y tranquilidad desde la comodidad del hogar.
+            </p>
+        </div>
+
+        <div class="somos" style="margin-top:50px;">
+            <img class="img-uniform" src="https://images.pexels.com/photos/5215020/pexels-photo-5215020.jpeg" alt="mision enfermeria" />
+            <p><strong>Misión:</strong><br>
+                Brindar servicios de enfermería domiciliaria con altos estándares de calidad, humanización y seguridad, garantizando el bienestar integral de cada paciente y apoyando a sus familias con profesionalismo y calidez.
+            </p>
+        </div>
+
+        <div class="somos" style="margin-top:50px;">
+            <img class="img-uniform" src="https://images.pexels.com/photos/8460047/pexels-photo-8460047.jpeg" alt="vision enfermeria" style="object-fit:cover; height:280px; width:100%; border-radius:18px;" />
+            <p><strong>Visión:</strong><br>
+                Ser la empresa líder en atención de enfermería domiciliaria en Colombia, reconocida por su excelencia, innovación y compromiso con el bienestar humano.
+            </p>
+        </div>
+    </section>
+
+   <!-- SERVICIOS -->
+    <section id="servicios">
+        <h2>Servicios</h2>
+        <div class="servicios-grid">
+
+            <div class="card">
+                <i class="fa-solid fa-user-nurse"></i>
+                <h3>Enfermería General</h3>
+                <p>• Signos vitales<br>• Medicamentos<br>• Canalización<br>• Inyecciones IM, IV, SC</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-hospital-user"></i>
+                <h3>Cuidados Postoperatorios</h3>
+                <p>• Curaciones<br>• Retiro de puntos<br>• Seguimiento<br>• Control del dolor</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-person-cane"></i>
+                <h3>Cuidado del Adulto Mayor</h3>
+                <p>• Acompañamiento<br>• Baño asistido<br>• Movilización<br>• Prevención de caídas</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h3>Procedimientos Especializados</h3>
+                <p>• Muestras<br>• Heridas crónicas<br>• Terapias respiratorias<br>• Sondas</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-baby"></i>
+                <h3>Atención Pediátrica</h3>
+                <p>• Observación<br>• Medicación<br>• Asesoría a familias</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-syringe"></i>
+                <h3>Sueroterapia</h3>
+                <p>• Sueros vitamínicos<br>• Hidratación<br>• Energía y recuperación</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-ambulance"></i>
+                <h3>Transporte de Pacientes</h3>
+                <p>• Traslado seguro<br>• Acompañamiento<br>• Consultas y terapias</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-kit-medical"></i>
+                <h3>Venta de Insumos Médicos</h3>
+                <p>• Gasas, guantes, jeringas<br>• Insumos para curaciones<br>• Productos para el hogar</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <h2>Contacto</h2>
+        <p>Agenda tu servicio de enfermería a domicilio. Completa el siguiente formulario y nos comunicaremos contigo a la brevedad.</p>
+</form>
+        <form id="contact-form" action="https://formsubmit.co/homenurseco@gmail.com" method="POST" style="max-width:760px;margin:20px auto;background:#fafafa;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <input required name="nombre" placeholder="Nombre completo" style="flex:1;min-width:220px;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;" />
+                <input required name="telefono" placeholder="Número de contacto" style="flex:1;min-width:180px;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;" />
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+                <input required type="email" name="email" placeholder="Correo electrónico" style="flex:1;min-width:220px;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;" />
+                <select name="servicio" style="flex:1;min-width:180px;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;">
+                    <option value="">Servicio que solicita</option>
+                    <option>Atención domiciliaria</option>
+                    <option>Cuidado del adulto mayor</option>
+                    <option>Atención pediátrica</option>
+                    <option>Inyectología</option>
+                    <option>Curaciones</option>
+                    <option>Terapias</option>
+                    <option>Otros</option>
+                </select>
+            </div>
+
+            <input name="direccion" placeholder="Dirección del servicio" style="width:100%;margin-top:12px;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;" />
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+                <input name="fecha" type="date" style="padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;" />
+                <input name="hora" type="time" style="padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;" />
+            </div>
+
+            <textarea name="mensaje" placeholder="Mensaje adicional" rows="4" style="width:100%;margin-top:12px;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px;"></textarea>
+            
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="box">
+            <input type="hidden" name="_autoresponse" value="Hemos recibido tu mensaje. Muy pronto nos pondremos en contacto contigo.">
+            
+            <div style="display:flex;gap:12px;align-items:center;margin-top:14px;">
+                <button type="submit" style="background:var(--azul);color:white;padding:12px 20px;border-radius:10px;border:none;font-size:16px;cursor:pointer;">Enviar solicitud</button>
+                <div id="form-result" style="margin-left:12px;color:var(--azul);font-weight:600;"></div>
+            </div>
+
+        </form>
+
+        <div class="contact-bar">
+    <div class="contact-item">
+        📞 <a href="tel:+573045697486">+57 304 569 7486</a>
+    </div>
+
+    <div class="contact-item">
+        <a class="btn-whatsapp" href="https://wa.me/573197183430" target="_blank" style="text-decoration:none;">📲 WhatsApp</a>
+    </div>
+
+    <div class="contact-item">
+        ✉️ <a href="mailto:homenurseco@gmail.com">homenurseco@gmail.com</a>
+    </div>
+
+    <div class="contact-item">
+        📍 Bogotá, Colombia
+    </div>
+
+    <a href="#contacto" class="contact-button">¡Contáctanos!</a>
+</div>
+    </section>
+
+    <footer>
+        HomeNurse CO © 2025 – Enfermería a domicilio en Colombia
+    </footer>
+</body>
+</html>
